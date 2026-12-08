@@ -57,5 +57,19 @@ function setupViewer() {
   viewer.addEventListener("close", () => links[current].focus());
 }
 
+// Longer emails scroll for longer on hover, so every card moves at about the same speed
+function setupScrollTimes() {
+  document.querySelectorAll(".email-frame img").forEach((img) => {
+    const set = () => {
+      if (!img.naturalWidth) return;
+      const hidden = img.naturalHeight / img.naturalWidth - 1.25;
+      const seconds = Math.min(9, Math.max(2, hidden * 1.6));
+      img.style.setProperty("--scroll", seconds.toFixed(1) + "s");
+    };
+    if (img.complete) set(); else img.addEventListener("load", set, { once: true });
+  });
+}
+
 setupNav();
 setupViewer();
+setupScrollTimes();

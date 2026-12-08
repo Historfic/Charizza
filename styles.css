@@ -426,7 +426,8 @@ a { color: inherit; }
 
 /* ---------- Work ---------- */
 
-/* Her email designs: the top of each email as the card, the whole email in the viewer */
+/* Her email designs: the top of each email shows in the card, and on hover the card
+   scrolls down through the whole email. The full email opens in the viewer. */
 .emails {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -435,21 +436,65 @@ a { color: inherit; }
   padding: 0;
   list-style: none;
 }
-.email { display: flex; flex-direction: column; gap: 4px; }
-.email-open {
+.email { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.email-open { display: block; margin-bottom: 12px; border-radius: 10px; }
+/* The link covers the whole card, so a click on the title opens the email too */
+.email-open::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.email-open:focus-visible { outline: none; }
+.email:has(.email-open:focus-visible) { outline: 3px solid var(--rose-soft); outline-offset: 6px; border-radius: 12px; }
+
+.email-frame {
+  position: relative;
   display: block;
-  margin-bottom: 12px;
   border-radius: 10px;
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--line-dark);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.email-open img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
-.email-open:hover { border-color: var(--rose); }
+.email-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transition: object-position 0.7s ease-in-out;
+}
+.email-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--plum-950);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.email h3 { transition: color 0.2s ease; }
+.email:hover .email-frame,
+.email:has(.email-open:focus-visible) .email-frame { border-color: var(--rose); }
+.email:hover h3 { color: var(--rose-soft); }
+.email:hover .email-cta,
+.email:has(.email-open:focus-visible) .email-cta { opacity: 1; transform: translate(-50%, 0); }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .email-open:hover { transform: translateY(-3px); }
+  .email:hover .email-frame {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(8, 3, 8, 0.5);
+  }
+  /* Scroll time follows the email's length (set per card in script.js) */
+  .email:hover .email-frame img {
+    object-position: 50% 100%;
+    transition: object-position var(--scroll, 5s) linear;
+  }
 }
+
 .email-brand { margin: 0; color: var(--rose); font-size: 0.85rem; font-weight: 600; }
 .email-brand span { margin-left: 6px; color: var(--mist); font-weight: 500; }
 .email-brand span::before { content: "\00b7"; margin-right: 6px; }
