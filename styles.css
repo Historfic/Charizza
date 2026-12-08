@@ -417,112 +417,58 @@ a { color: inherit; }
 
 /* ---------- Work ---------- */
 
-/* Two groups: three industries, then the four flows in one row */
-.work-sub {
-  margin: 0 0 16px;
-  color: var(--mist);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.projects + .work-sub { margin-top: 44px; }
-
-.projects {
+/* Industries as a plain three-column list, flows as a table: text only, no drawn pictures */
+.industries {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 28px 40px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.project {
-  display: flex;
-  flex-direction: column;
-  background: var(--plum-800);
-  border: 1px solid var(--line-dark);
-  border-radius: 16px;
-  overflow: hidden;
+.industries li { padding-top: 20px; border-top: 1px solid rgba(242, 196, 207, 0.3); }
+.industries h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 10px;
 }
-.projects.is-flows { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.is-flows .project-thumb.mock { aspect-ratio: 16 / 9; }
-.is-flows .project h3 { font-size: 1.15rem; }
-.is-flows .project-desc { font-size: 0.9rem; }
-.project-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 22px; flex: 1; }
-.project-cat { font-size: 0.82rem; font-weight: 600; color: var(--rose); }
-.project h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.2; margin: 0; }
-.project-desc { margin: 0; color: var(--mist); font-size: 0.95rem; }
+.industries p { margin: 0; color: var(--mist); max-width: 34ch; }
 
-/* Card pictures: a drawn email, not a screenshot. Each card sets its own --tint. */
-.project-thumb.mock {
-  aspect-ratio: 16 / 10;
-  display: grid;
-  place-items: center;
-  background: var(--plum-700);
-  overflow: hidden;
+.work-sub {
+  margin: clamp(56px, 7vw, 80px) 0 8px;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
 }
 
-.mail {
-  width: 46%;
-  height: 86%;
-  margin-top: 14%;
-  padding: 10px 10px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  background: #fff;
-  border-radius: 6px 6px 0 0;
-  align-self: end;
+.flows { width: 100%; border-collapse: collapse; }
+.flows th, .flows td {
+  padding: 18px 24px 18px 0;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line-dark);
 }
-.mail-top { display: flex; align-items: center; justify-content: space-between; }
-.mail-top i:first-child { width: 14px; height: 14px; border-radius: 50%; background: var(--rose-strong); }
-.mail-top i:last-child { width: 38%; height: 4px; border-radius: 2px; background: #e8dfe5; }
-.mail-hero { height: 38%; border-radius: 4px; background: var(--tint); flex-shrink: 0; }
-.mail-hero.is-low { height: 26%; }
-.mail-line { height: 5px; border-radius: 3px; background: #e8dfe5; }
-.mail-line.is-short { width: 62%; }
-.mail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-.mail-grid i { aspect-ratio: 1; border-radius: 3px; background: var(--tint); opacity: 0.65; }
-.mail-btn { width: 44%; height: 12px; margin: 2px auto 0; border-radius: 6px; background: var(--ink); }
-
-/* Flow cards: three small emails in order, joined by a line */
-.minis {
-  position: relative;
-  display: flex;
-  gap: 9%;
-  width: 78%;
-  justify-content: center;
+.flows thead th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-top: 0;
+  color: var(--mist);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.minis::before {
-  content: "";
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 50%;
-  height: 2px;
-  background: rgba(242, 196, 207, 0.35);
+.flows tbody th {
+  width: 22%;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.25;
 }
-.minis i {
-  position: relative;
-  width: 24%;
-  aspect-ratio: 3 / 4;
-  background: #fff;
-  border-radius: 5px;
-  border-top: 14px solid var(--tint);
-}
-.minis i::before,
-.minis i::after {
-  content: "";
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  height: 4px;
-  border-radius: 2px;
-  background: #e8dfe5;
-}
-.minis i::before { top: 18%; }
-.minis i::after { top: 34%; right: 36%; }
-.minis i.is-done { box-shadow: 0 0 0 3px var(--green); }
+.flows tbody td:nth-of-type(1) { width: 32%; color: var(--rose-soft); }
+.flows tbody td:nth-of-type(2) { color: #e6d9e2; }
 
 .work-note { margin: 28px 0 0; color: var(--mist); }
 .work-note a { color: var(--rose-soft); font-weight: 600; text-underline-offset: 4px; }
@@ -589,7 +535,6 @@ a { color: inherit; }
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {
-  .projects.is-flows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tool-groups { grid-template-columns: repeat(2, auto); }
 }
 
@@ -613,12 +558,21 @@ a { color: inherit; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-visual { max-width: 420px; width: 100%; margin-inline: auto; }
   .services { grid-template-columns: 1fr; }
-  .projects.is-industries { grid-template-columns: 1fr; max-width: 520px; }
+  .industries { grid-template-columns: 1fr; }
   .contact .wrap { grid-template-columns: 1fr; }
 }
 
+/* On phones each flow becomes a short block with its own labels */
+@media (max-width: 640px) {
+  .flows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .flows tr { display: block; padding: 18px 0; border-top: 1px solid var(--line-dark); }
+  .flows tbody th, .flows tbody td, .flows tbody td:nth-of-type(1) { display: block; width: auto; padding: 0; border: 0; }
+  .flows tbody th { margin-bottom: 8px; }
+  .flows tbody td { margin-top: 6px; }
+  .flows tbody td::before { content: attr(data-label) ": "; color: var(--mist); font-weight: 600; }
+}
+
 @media (max-width: 560px) {
-  .projects.is-flows { grid-template-columns: 1fr; }
   .logo-name { font-size: 1.25rem; }
   .hero-actions .btn { flex: 1 1 100%; }
   .tool-groups { grid-template-columns: 1fr; }
