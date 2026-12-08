@@ -6,5 +6,5 @@ Plain static site (HTML, CSS, a little JavaScript), served by GitHub Pages from 
 
 - `index.html`: all content
 - `styles.css`: layout and palette
-- `script.js`: the mobile menu
-- `images/`: portrait, favicon and share image
+- `script.js`: the mobile menu and the full-email viewer
+- `images/`: portrait, favicon and share image; `images/work/` holds her email designs (full length, 640 px wide) and their card crops
