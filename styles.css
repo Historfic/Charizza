@@ -383,6 +383,51 @@ a { color: inherit; }
 .section-head p { margin: 0; color: var(--mist); font-size: var(--step-1); }
 .section-paper .section-head p { color: var(--ink-soft); }
 
+/* ---------- Intro video ---------- */
+
+/* Her upright phone video on the left, a few words beside it. In the HTML the words
+   come first, so on a phone the heading sits above the video. */
+.intro .wrap {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 480px);
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+.intro .section-head { margin-bottom: 0; }
+.intro .section-head .intro-meta {
+  margin-top: 20px;
+  color: var(--rose-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Mounted like the portrait: a frame line a little behind and below */
+.video-mount { position: relative; order: -1; }
+.video-mount::before {
+  content: "";
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  border: 1px solid var(--rose);
+  border-radius: 6px;
+}
+.video-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--plum-800);
+}
+.video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
 /* Services and How I work: a two-column list with rules, no icons */
 .services {
   display: grid;
@@ -681,6 +726,9 @@ body:has(.viewer[open]) { overflow: hidden; }
 
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-visual { max-width: 420px; width: 100%; margin-inline: auto; }
+  .intro .wrap { grid-template-columns: 1fr; }
+  .video-mount { order: 0; width: min(100% - 10px, 340px); margin-inline: auto; }
+  .video-mount::before { inset: 10px -10px -10px 10px; }
   .services { grid-template-columns: 1fr; }
   .industries { grid-template-columns: 1fr; }
   .contact .wrap { grid-template-columns: 1fr; }
