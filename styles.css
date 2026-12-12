@@ -676,6 +676,55 @@ body:has(.viewer[open]) { overflow: hidden; }
 .role li { margin-bottom: 4px; }
 .role-tools { margin: 0; color: var(--mist); font-size: 0.88rem; }
 
+/* ---------- Certificates ---------- */
+
+/* Each certificate is the real image, mounted like the portrait, with its details beside it */
+.certs { margin: 0; padding: 0; list-style: none; display: grid; gap: 64px; }
+.cert {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+.cert-image { position: relative; display: block; border-radius: 6px; }
+.cert-image::before {
+  content: "";
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  border: 1px solid var(--rose);
+  border-radius: 6px;
+}
+.cert-image picture { position: relative; display: block; }
+.cert-image img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+.cert-image:hover img { border-color: var(--rose-strong); }
+
+.cert-issuer { margin: 0 0 6px; color: var(--rose-strong); font-weight: 600; }
+.cert h3 {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+.cert-text { margin: 0 0 24px; color: var(--ink-soft); max-width: 44ch; }
+.cert-facts { margin: 0; }
+.cert-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-light);
+}
+.cert-facts dt { color: var(--ink-soft); }
+.cert-facts dd { margin: 0; font-weight: 600; text-align: right; }
+
 /* ---------- Contact ---------- */
 
 .contact { background: var(--rose-deep); }
@@ -731,6 +780,9 @@ body:has(.viewer[open]) { overflow: hidden; }
   .video-mount::before { inset: 10px -10px -10px 10px; }
   .services { grid-template-columns: 1fr; }
   .industries { grid-template-columns: 1fr; }
+  .cert { grid-template-columns: 1fr; }
+  .cert-image { width: calc(100% - 10px); }
+  .cert-image::before { inset: 10px -10px -10px 10px; }
   .contact .wrap { grid-template-columns: 1fr; }
 }
 
